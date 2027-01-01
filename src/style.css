@@ -157,6 +157,22 @@ body {
   letter-spacing: 0.1em;
 }
 
+.menu-link {
+  padding: 0.55em 1.3em;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: clamp(1rem, 3.4vw, 1.2rem);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu-link:focus-visible {
+  outline: 3px dashed currentColor;
+  outline-color: var(--fg);
+  outline-offset: 6px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .logo {
     transition: none;
