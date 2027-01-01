@@ -167,6 +167,13 @@ body {
   text-decoration: none;
 }
 
+.social {
+  color: inherit;
+  font-weight: 500;
+  text-underline-offset: 0.25em;
+}
+
+.social:focus-visible,
 .menu-link:focus-visible {
   outline: 3px dashed currentColor;
   outline-color: var(--fg);
