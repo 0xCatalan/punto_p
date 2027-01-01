@@ -80,11 +80,11 @@ section.block {
 section.block > h2 { margin: 0 0 14px; font-size: 1.2rem; }
 
 .row {
-  display: flex; gap: 8px; align-items: center;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
   padding: 10px 0; border-bottom: 2px dotted var(--line);
 }
 .row:last-child { border-bottom: 0; }
-.grow { flex: 1; min-width: 0; }
+.grow { flex: 1 1 180px; min-width: 0; }
 .muted { opacity: 0.6; font-weight: 500; }
 
 .item-edit {
@@ -93,7 +93,7 @@ section.block > h2 { margin: 0 0 14px; font-size: 1.2rem; }
   padding: 14px 0; border-bottom: 2px dotted var(--line);
 }
 .item-edit .full { grid-column: 1 / -1; }
-.item-edit .actions { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
+.item-edit .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .check { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 .check input { width: auto; }
 .hidden-tag { font-size: 0.75rem; font-weight: 700; color: #b3221b;
