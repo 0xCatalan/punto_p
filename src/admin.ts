@@ -244,50 +244,51 @@ function wireAdmin(): void {
     renderAdmin();
     toast('Plato añadido');
   });
-
-  // Delegated clicks for save/delete
-  app.addEventListener('click', async (e) => {
-    const t = e.target as HTMLElement;
-
-    const catSave = t.getAttribute('data-cat-save');
-    if (catSave) {
-      const name = (document.querySelector(`[data-cat-name="${catSave}"]`) as HTMLInputElement).value.trim();
-      if (!name) return;
-      const { error } = await supabase.from('categories').update({ name }).eq('id', catSave);
-      toast(error ? 'Error' : 'Guardado');
-      if (!error) await loadData();
-      return;
-    }
-
-    const catDel = t.getAttribute('data-cat-del');
-    if (catDel) {
-      if (!confirmInline('¿Borrar la categoría y sus platos?')) return;
-      const { error } = await supabase.from('categories').delete().eq('id', catDel);
-      if (error) return toast('Error');
-      await loadData();
-      renderAdmin();
-      toast('Categoría borrada');
-      return;
-    }
-
-    const itemSave = t.getAttribute('data-item-save');
-    if (itemSave) {
-      await saveItem(itemSave);
-      return;
-    }
-
-    const itemDel = t.getAttribute('data-item-del');
-    if (itemDel) {
-      if (!confirmInline('¿Borrar este plato?')) return;
-      const { error } = await supabase.from('menu_items').delete().eq('id', itemDel);
-      if (error) return toast('Error');
-      await loadData();
-      renderAdmin();
-      toast('Plato borrado');
-      return;
-    }
-  });
 }
+
+// Delegated clicks for save/delete. Registered once: `app` outlives every
+// re-render, so adding this inside wireAdmin() would stack up listeners.
+app.addEventListener('click', async (e) => {
+  const t = e.target as HTMLElement;
+
+  const catSave = t.getAttribute('data-cat-save');
+  if (catSave) {
+    const name = (document.querySelector(`[data-cat-name="${catSave}"]`) as HTMLInputElement).value.trim();
+    if (!name) return;
+    const { error } = await supabase.from('categories').update({ name }).eq('id', catSave);
+    toast(error ? 'Error' : 'Guardado');
+    if (!error) await loadData();
+    return;
+  }
+
+  const catDel = t.getAttribute('data-cat-del');
+  if (catDel) {
+    if (!confirmInline('¿Borrar la categoría y sus platos?')) return;
+    const { error } = await supabase.from('categories').delete().eq('id', catDel);
+    if (error) return toast('Error');
+    await loadData();
+    renderAdmin();
+    toast('Categoría borrada');
+    return;
+  }
+
+  const itemSave = t.getAttribute('data-item-save');
+  if (itemSave) {
+    await saveItem(itemSave);
+    return;
+  }
+
+  const itemDel = t.getAttribute('data-item-del');
+  if (itemDel) {
+    if (!confirmInline('¿Borrar este plato?')) return;
+    const { error } = await supabase.from('menu_items').delete().eq('id', itemDel);
+    if (error) return toast('Error');
+    await loadData();
+    renderAdmin();
+    toast('Plato borrado');
+    return;
+  }
+});
 
 async function saveItem(id: string): Promise<void> {
   const field = (f: string) =>
